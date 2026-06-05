@@ -1,0 +1,7 @@
+// main.scss — Arquitectura SCSS modular VCM Cencosud
+// Orden: abstracts → base → layout
+
+@use 'partials/variables' as *;
+@use 'partials/mixins'    as *;
+@use 'partials/reset';
+@use 'partials/layout';

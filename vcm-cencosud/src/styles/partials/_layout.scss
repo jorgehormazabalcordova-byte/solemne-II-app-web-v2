@@ -1,0 +1,304 @@
+// _layout.scss — CSS Grid del Sistema VCM
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ═══════════════════════════════════════════════════════════
+// APP WRAPPER — CSS Grid obligatorio (header / body / footer)
+// ═══════════════════════════════════════════════════════════
+.app-wrapper {
+  display: grid;
+  grid-template-rows: #{$header-h} 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "body"
+    "footer";
+  min-height: 100vh;
+}
+
+// ─── HEADER ──────────────────────────────────────────────────────────────────
+.app-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  @include flex-between;
+  gap: $sp-4;
+  padding: 0 $sp-8;
+  background: $bg-header;
+  border-bottom: 3px solid $cencosud-rojo;
+  box-shadow: $shadow-sm;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  &__logo {
+    height: 36px;
+    width: auto;
+  }
+
+  // Bloque de texto cuando el logo no carga
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: 800;
+    color: $cencosud-rojo;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  &__sub {
+    font-size: $fs-xs;
+    color: $text-muted;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    flex-shrink: 0;
+  }
+
+  &__live {
+    font-size: $fs-xs;
+    font-weight: 800;
+    color: $cencosud-verde;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @include tablet {
+    padding: 0 $sp-5;
+    &__sub { display: none; }
+  }
+
+  @include mobile {
+    padding: 0 $sp-4;
+    gap: $sp-3;
+
+    &__name { font-size: $fs-lg; }
+    &__meta { display: none; }
+  }
+}
+
+// Punto pulsante "EN VIVO"
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $cencosud-verde;
+  animation: pulse-anim 1.8s ease-in-out infinite;
+}
+@keyframes pulse-anim {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($cencosud-verde, 0.6); }
+  50%       { box-shadow: 0 0 0 6px rgba($cencosud-verde, 0); }
+}
+
+// ─── APP BODY — Grid: main + aside ───────────────────────────────────────────
+.app-body {
+  grid-area: body;
+  display: grid;
+  grid-template-columns: 1fr $sidebar-w;
+  grid-template-areas: "main aside";
+  max-width: $content-max;
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr 220px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    grid-template-areas: "main" "aside";
+  }
+}
+
+// ─── MAIN ─────────────────────────────────────────────────────────────────────
+.app-main {
+  grid-area: main;
+  padding: $sp-10 $sp-8;
+  min-height: calc(100vh - #{$header-h} - 64px);
+  border-right: 1px solid $border-color;
+
+  @include tablet  { padding: $sp-8 $sp-5; }
+  @include mobile  { padding: $sp-5 $sp-4; border-right: none; border-bottom: 1px solid $border-color; }
+}
+
+// ─── ASIDE ────────────────────────────────────────────────────────────────────
+.app-aside {
+  grid-area: aside;
+  background: $bg-sidebar;
+  min-height: calc(100vh - #{$header-h} - 64px);
+  padding: $sp-8 $sp-5;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  position: sticky;
+  top: $header-h;
+  max-height: calc(100vh - #{$header-h});
+  overflow-y: auto;
+
+  @include mobile {
+    position: static;
+    min-height: auto;
+    max-height: none;
+    padding: $sp-5 $sp-4;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: $sp-4;
+  }
+}
+
+.aside-bloque {
+  &__titulo {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $text-sidebar-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: $sp-3;
+    padding-bottom: $sp-2;
+    border-bottom: 1px solid $border-dark;
+  }
+
+  &__valor {
+    font-size: $fs-md;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    font-size: $fs-xs;
+    color: $text-sidebar-muted;
+    margin-top: $sp-1;
+  }
+
+  // Accesos rápidos
+  &--accesos {
+    nav ul { display: flex; flex-direction: column; gap: $sp-2; }
+    nav ul li a {
+      display: block;
+      font-size: $fs-sm;
+      color: $text-sidebar;
+      padding: $sp-2 0;
+      border-bottom: 1px solid $border-dark;
+      transition: color $t-fast, padding-left $t-fast;
+      &:hover { color: $cencosud-rojo; padding-left: $sp-2; }
+    }
+  }
+
+  @include mobile { flex: 1; min-width: 200px; }
+}
+
+// Sensores
+.aside-sensores {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    font-size: $fs-sm;
+    color: $text-sidebar;
+    strong { margin-left: auto; font-size: $fs-xs; color: $text-sidebar-muted; }
+  }
+}
+
+.sensor {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--ok   { background: $cencosud-verde; box-shadow: 0 0 6px rgba($cencosud-verde, 0.7); }
+  &--warn { background: $zona-templada;  box-shadow: 0 0 6px rgba($zona-templada, 0.7); }
+  &--off  { background: $text-sidebar-muted; }
+}
+
+// Leyenda de calor
+.leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $sp-3;
+    font-size: $fs-sm;
+    color: $text-sidebar;
+  }
+
+  &__muestra {
+    display: inline-block;
+    width: 28px;
+    height: 12px;
+    border-radius: $r-sm;
+    flex-shrink: 0;
+
+    &--caliente { background: linear-gradient(90deg, $zona-templada, $zona-caliente); }
+    &--templada { background: linear-gradient(90deg, #FDE68A, $zona-templada); }
+    &--fria     { background: linear-gradient(90deg, #BFDBFE, $zona-fria); }
+  }
+}
+
+// ─── FOOTER ───────────────────────────────────────────────────────────────────
+.app-footer {
+  grid-area: footer;
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  padding: $sp-4 $sp-8;
+  background: $cencosud-negro;
+  border-top: 3px solid $cencosud-rojo;
+  font-size: $fs-xs;
+  color: rgba(#fff, 0.45);
+
+  &__stack { color: rgba(#fff, 0.25); }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $sp-4;
+  }
+}
+
+// ─── Placeholder page ─────────────────────────────────────────────────────────
+.placeholder-page {
+  @include flex-center;
+  flex-direction: column;
+  gap: $sp-4;
+  min-height: 40vh;
+  text-align: center;
+  color: $text-muted;
+
+  h1 {
+    font-family: $font-display;
+    font-size: $fs-3xl;
+    font-weight: 800;
+    color: $cencosud-gris;
+    text-transform: uppercase;
+  }
+}
